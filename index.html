@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Аренда">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#FFF8F0">
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -132,6 +132,95 @@ h2{font-size:18px;font-weight:600;letter-spacing:-.2px}
 #lbar{width:140px;height:3px;border-radius:2px;background:#3A2F14;margin-top:34px;overflow:hidden}
 #lbar i{display:block;width:40%;height:100%;border-radius:2px;background:var(--gold);animation:run 1.2s ease-in-out infinite}
 @keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+
+/* ===== «Объёмные кнопки — пастель» ===== */
+@font-face{font-family:Nun;font-weight:700;src:url(nunito-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Nun;font-weight:700;src:url(nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+20BD,U+2190-2193,U+2605,U+2713}
+@font-face{font-family:Nun;font-weight:800;src:url(nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Nun;font-weight:800;src:url(nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+20BD,U+2190-2193,U+2605,U+2713}
+@font-face{font-family:Nun;font-weight:900;src:url(nunito-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Nun;font-weight:900;src:url(nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+20BD,U+2190-2193,U+2605,U+2713}
+:root{color-scheme:light;--bg:#FFF8F0;--card:#FFFFFF;--card2:#FFF3E6;--line:#F0E2D3;--line2:#E0CDB9;--ink:#4A3B35;--mute:#9C8A80;
+  --red:#D96B6B;--amber:#E6BC4F;--gold:#E6A23C;--green:#77BF58;--blue:#6FA8DB;--orange:#E6974F;--purple:#A985D9;--bar:#F0E2D3}
+html,body{background:var(--bg);color:var(--ink);font-family:Nun,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700}
+h1{font-weight:900;font-size:30px;color:var(--ink)}h2{font-weight:900;font-size:19px;color:var(--ink)}
+b,.amt,.num{font-weight:900}
+.sub,.asof{color:var(--mute)}
+.card{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;box-shadow:none}
+.kpi{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:20px;padding:12px 14px;box-shadow:none!important;transition:transform .08s,border-bottom-width .08s,margin .08s}
+.kpi.tap:active{transform:translateY(4px);border-bottom-width:2px;margin-bottom:4px;opacity:1}
+.kpi.tap::after{display:none}
+.kh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
+.kpi .l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);line-height:1.2}
+.kpi .v{font-weight:900;color:var(--ink)!important;letter-spacing:-.3px;margin-top:6px}
+.kpi .s{color:var(--mute);font-weight:700}
+.ico{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;background:var(--line2);border-bottom:3px solid rgba(0,0,0,.14)}
+.kpi[data-k=total]{background:#FFE3E0;border-color:#FF9B9B;border-bottom-color:#E07A7A}.kpi[data-k=total] .l,.kpi[data-k=total] .s{color:#B54B4B}.kpi[data-k=total] .ico{background:#FF9B9B}
+.kpi[data-k=total] .v{font-size:clamp(30px,9vw,38px);color:#9E3B3B!important}
+.kpi[data-k=lt1] .ico{background:#C9B8A8}
+.kpi[data-k=m1]{background:#FFF6D6;border-color:#FFD97A;border-bottom-color:#E6BC4F}.kpi[data-k=m1] .l,.kpi[data-k=m1] .s{color:#9A7400}.kpi[data-k=m1] .ico{background:#FFD97A;color:#7A5C00}
+.kpi[data-k=m2]{background:#FFEBD6;border-color:#FFB877;border-bottom-color:#E6974F}.kpi[data-k=m2] .l,.kpi[data-k=m2] .s{color:#A35C14}.kpi[data-k=m2] .ico{background:#FFB877}
+.kpi[data-k=m3]{background:#FFE3E0;border-color:#FF9B9B;border-bottom-color:#E07A7A}.kpi[data-k=m3] .l,.kpi[data-k=m3] .s{color:#B54B4B}.kpi[data-k=m3] .ico{background:#FF9B9B}
+.kpi[data-k=rating]{background:#E3F1FF;border-color:#8EC5F5;border-bottom-color:#6FA8DB}.kpi[data-k=rating] .l,.kpi[data-k=rating] .s{color:#2F6FA8}.kpi[data-k=rating] .ico{background:#8EC5F5}
+.kpi[data-k=col]{background:#E6F8DD;border-color:#9BDB7E;border-bottom-color:#77BF58}.kpi[data-k=col] .l,.kpi[data-k=col] .s{color:#3E7F24}.kpi[data-k=col] .ico{background:#9BDB7E}
+.kpi[data-k=cash] .ico{background:#C9A6F5}.kpi[data-k=adv] .ico{background:#8EC5F5}
+.kpi.sel{box-shadow:0 0 0 3px var(--ink) inset!important}
+.pb{height:12px;background:#FFFFFF;border-radius:6px;margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;background:#9BDB7E;border-radius:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+.kpi{padding:10px 14px 9px}
+.kpi .kh{min-height:28px}
+.kpi .ico{width:28px;height:28px;border-radius:9px;font-size:13px}
+.kpi .v{margin-top:1px;line-height:1.1}
+.kpi .s{margin-top:1px}
+.kpi.wide .v{font-size:26px}
+.kpi[data-k=total] .v{font-size:clamp(32px,9.5vw,40px)!important}
+.kpi[data-k=rating] .v,.kpi[data-k=col] .v{font-size:26px}
+.pb{height:10px;margin-top:6px}
+/* ещё компактнее: как в тёмной версии */
+.kpis{gap:8px}
+.kpi{padding:8px 13px 7px;border-bottom-width:4px;border-radius:18px}
+.kpi .kh{min-height:22px}
+.kpi .ico{width:22px;height:22px;border-radius:7px;font-size:11px;border-bottom-width:2px}
+.kpi .l{font-size:13px;text-transform:none;letter-spacing:0;font-weight:800}
+.kpi .v{margin-top:0}
+.kpi .s{font-size:12px;margin-top:0}
+.kpi.wide .v,.kpi[data-k=rating] .v,.kpi[data-k=col] .v{font-size:24px}
+.kpi[data-k=total] .v{font-size:clamp(28px,8.5vw,34px)!important}
+.bk .kpi .v{font-size:clamp(16px,4.6vw,19px)}
+.bk{gap:8px}
+.bk .kpi{padding:8px 12px 7px;border-bottom-width:5px;border-radius:16px}
+.bk .kh{min-height:24px}
+.bk .ico{width:24px;height:24px;border-radius:8px;font-size:12px;border-bottom-width:2px}
+.bk .kpi .l{font-size:11px}
+.bk .kpi .v{margin-top:1px;line-height:1.15}
+.bk .kpi .s{font-size:11px;margin-top:0}
+.chip{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;color:var(--ink);font-weight:800;padding:6px 13px}
+.chip.on{background:#D6ECFF;border-color:#8EC5F5;border-bottom-color:#6FA8DB;color:#2F6FA8}
+.chip:active{transform:translateY(2px);border-bottom-width:2px}
+.btn,.pall,.more,#reload{background:var(--card);border:2px solid var(--line)!important;border-bottom-width:5px!important;border-radius:14px;color:var(--ink);font-weight:900;font-family:inherit}
+.btn:active,.pall:active,.more:active,#reload:active{transform:translateY(3px);border-bottom-width:2px!important}
+.more{color:#2F6FA8;padding:10px 14px;width:100%;margin-top:8px}.more:empty{display:none}
+.pall,.lnk{color:#2F6FA8;font-weight:900}
+.search{background:var(--card2);border:2px solid var(--line);border-radius:14px;color:var(--ink);font-weight:700}
+.search::placeholder{color:var(--mute)}
+.row,.rr{background:var(--card);border:2px solid var(--line)!important;border-bottom-width:4px!important;border-radius:16px;padding:10px 12px;margin-top:8px}
+.row:first-child,.rr:first-child{margin-top:0}
+.pays,.rm{background:var(--card2)!important;border-radius:14px}
+.mrow,.pay{border-color:var(--line)}
+.mcard{background:var(--card2);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px}
+.mcard.tot{border-color:#8EC5F5;border-bottom-color:#6FA8DB;background:#EEF6FF;box-shadow:none}
+.mbox,.flt{background:var(--card2);border:2px solid var(--line);border-radius:16px}
+.mline.on{background:#FFF1BF}
+.tag{border-radius:10px;font-weight:900;border-bottom:3px solid rgba(0,0,0,.12)}
+.tag.r{background:#FF9B9B;color:#fff}.tag.a{background:#FFD97A;color:#7A5C00}.tag.g{background:#E9DDD0;color:#7A6A60}
+.sc{border-radius:12px;font-weight:900;border-bottom:3px solid rgba(0,0,0,.12)}
+.sg{background:#9BDB7E;color:#fff}.sy{background:#FFD97A;color:#7A5C00}.sr{background:#FF9B9B;color:#fff}.sn{background:#E9DDD0;color:#7A6A60}
+.pill{font-weight:800}
+.why .pos{background:#DDF6D2;color:#3E7F24}.why .neg{background:#FFE0E0;color:#B54B4B}.why .aft{color:var(--ink)}
+.bar,.mb{background:var(--line)}
+svg text{fill:var(--mute)}
+#load{background:var(--bg)}#lbar{background:#F0E2D3}#lsub{color:var(--mute)}
+.err{color:#B54B4B}
+.setup textarea{background:var(--card);border:2px solid var(--line);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -260,7 +349,8 @@ function render(){
   const flow = D.tenants.reduce((a,t)=>a+(t.rate||0),0);   // месячный арендный поток = сумма ставок
   const B = BUCKETS.map(b => { const l = debtors.filter(t=>bucketOf(t)===b.k); return {...b, n:l.length, sum:l.reduce((a,t)=>a+t.debt,0)}; });
   $('asof').textContent = 'Обновлено ' + new Date(D.generated).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) + ' · выписки по ' + dt(D.lastStatement);
-  const card = (k, l, v, sub, color, cls) => '<div class="kpi '+(cls||'')+'" data-k="'+k+'"><div class="l">'+l+'</div><div class="v"'+(color?' style="color:'+color+'"':'')+'>'+v+'</div><div class="s">'+sub+'</div></div>';
+  const ICO = {total:'!', lt1:'&lt;1', m1:'1', m2:'2', m3:'3+', rating:'★', col:'✓', cash:'₽', adv:'↑'};
+  const card = (k, l, v, sub, color, cls) => '<div class="kpi '+(cls||'')+'" data-k="'+k+'"><div class="kh"><div class="l">'+l+'</div>'+(ICO[k]?'<span class="ico">'+ICO[k]+'</span>':'')+'</div><div class="v"'+(color?' style="color:'+color+'"':'')+'>'+v+'</div><div class="s">'+sub+'</div></div>';
   const totalSub = showPct
     ? (flow ? (Math.round(total/flow*1000)/10).toString().replace('.',',')+'% от месячной аренды ('+f(flow)+' ₽)' : 'нет ставок')
     : debtors.length+' должников · нажмите — % от аренды';
@@ -271,9 +361,9 @@ function render(){
       const avg = Math.round(R.reduce((a,t)=>a+t.score,0)/R.length), bad = R.filter(t=>t.score<50).length;
       const dl = Math.round(R.reduce((a,t)=>a+(t.avgDelay||0),0)/R.length);
       return card('rating','Рейтинг арендаторов', avg+' из 100', 'ненадёжных '+bad+' · в среднем +'+dl+' дн.', '', 'tap wide'); })() +
-    card('', 'Собрано аренды за '+D.monthLabel, f(D.rentThisMonth)+' ₽', pct+'% от того, что уже должны были заплатить', '', 'wide') +
-    card('', 'На счетах', (D.balances||[]).length ? f(cash)+' ₽' : '—', 'по последним выпискам') +
-    card('', 'Авансы и переплаты', f(Math.abs(over))+' ₽', 'заплатили вперёд');
+    card('col', 'Собрано аренды за '+D.monthLabel, f(D.rentThisMonth)+' ₽', pct+'% от того, что уже должны были заплатить<div class="pb"><i style="width:'+Math.min(100,pct)+'%"></i></div>', '', 'wide') +
+    card('cash', 'На счетах', (D.balances||[]).length ? f(cash)+' ₽' : '—', 'по последним выпискам') +
+    card('adv', 'Авансы', f(Math.abs(over))+' ₽', 'заплатили вперёд');
 
   const objs = [...new Set(debtors.map(t=>t.obj))];
   if (cur !== 'Все' && objs.indexOf(cur) < 0) cur = 'Все';
